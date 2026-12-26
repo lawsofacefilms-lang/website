@@ -80,10 +80,20 @@ h2{font:800 clamp(32px,4.4vw,56px)/1.05 Archivo;font-stretch:105%;letter-spacing
 .grid4 p{margin:0;color:#4a423b;font-size:15px}
 .grid4 i{font-style:normal;color:var(--acc);font-weight:800;font-size:15px;display:block;margin-bottom:10px}
 
-.clients{display:flex;flex-wrap:wrap;gap:10px 28px;font:700 clamp(18px,2vw,24px)/1.3 Archivo;font-stretch:96%;color:var(--dim)}
-.clients span{white-space:nowrap}
-.clients span:nth-child(odd){color:var(--ink)}
-@media(max-width:520px){.clients span{white-space:normal}}
+#clients{padding-left:0;padding-right:0}
+#clients>.wrap{padding:0 clamp(16px,4vw,48px)}
+.marq{overflow:hidden;padding:10px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq-track{display:flex;align-items:center;gap:clamp(34px,5vw,72px);width:max-content;animation:slide 60s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq.rev .marq-track{animation-direction:reverse}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marq img{height:clamp(44px,5.4vw,66px);width:auto;max-width:none;flex:0 0 auto;opacity:.92}
+.marq.names{padding:6px 0}
+.marq.names .marq-track{gap:clamp(22px,3vw,40px);animation-duration:110s}
+.marq.names span{flex:0 0 auto;white-space:nowrap;font:700 clamp(18px,2vw,24px)/1.3 Archivo;font-stretch:96%;color:var(--dim)}
+.marq.names span:nth-child(odd){color:var(--ink)}
+.marq.names span::after{content:"·";margin-left:clamp(22px,3vw,40px);color:var(--acc)}
+#logotrack{margin-bottom:18px}
 
 .band{background:var(--acc);color:#fff;text-align:left}
 .band .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
@@ -123,7 +133,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 .inc li{padding:16px 0;border-bottom:1px solid var(--line)}
 .inc b{display:block;font-size:19px}
 .inc span{color:var(--dim);font-size:15px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.marq{overflow-x:auto}}
 </style>
 </head>
 <body>
@@ -217,8 +227,12 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
   <section id="clients">
     <div class="wrap">
       <h2>Who we've told stories with</h2>
-      <p class="lede">Foundations, schools, nonprofits and businesses across Middle Tennessee.</p>
-      <div class="clients" id="clientlist"></div>
+      <p class="lede">Foundations, schools, churches, nonprofits and businesses across Middle Tennessee and beyond.</p>
+    </div>
+    <div class="marq" aria-label="Client logos"><div class="marq-track" id="logotrack"></div></div>
+    <div class="marq names" aria-label="Clients"><div class="marq-track" id="nametrack1"></div></div>
+    <div class="marq names rev" aria-label="More clients"><div class="marq-track" id="nametrack2"></div></div>
+    <div class="wrap">
     </div>
   </section>
 
@@ -247,7 +261,8 @@ const cases=[
  ['cryo','cc-poe','Cryo & Contour','Monthly content for a growing wellness practice','Meta-compliant ads, educational shorts and seasonal promos for a Nashville wellness practice, each cut horizontal and vertical.']
 ];
 const svc=[['Donor & impact stories','Interview-led films that show what a gift or a program changed, with short cuts for social and events.'],['Event films & recaps','Galas, festivals and conferences, cut fast enough to share while people are still talking about it.'],['Monthly content retainers','A steady stream of ads, shorts and recaps, planned a month at a time so your feeds never go quiet.'],['Brand & ad spots','Commercials and campaign pieces built for the platform they run on, including Meta ad guidelines.']];
-const clients=['Community Foundation of Middle Tennessee','The Healing Trust','Creative Girls Rock','Cryo & Contour','Metro Nashville Public Schools','Nashville Public Education Foundation','Black Girls Cheer × Tennessee State University','RePublic Schools','Fifty Forward','Church of the Messiah'];
+const clients=["Community Foundation of Middle Tennessee", "The Healing Trust", "Creative Girls Rock", "Cryo & Contour", "Metro Nashville Public Schools", "Nashville Public Education Foundation", "Tennessee Educators of Color Alliance", "FiftyForward", "Black Girls Cheer", "Tennessee State University", "Rebel Athletic", "Pinnacle Financial Partners", "Nationwide", "PMM Agency", "Sony Music", "R.H. Boyd", "North Nashville Arts Coalition", "African Street Festival", "Tech Goes Home", "Nashville Teacher Residency", "RePublic Schools", "Purpose Prep Academy", "Vanderbilt Divinity School", "Church of the Messiah", "Fairfield Missionary Baptist Church", "Mount Gilead Missionary Baptist Church", "Mt. Zion Baptist Church", "Forward Creative Commons", "Sankofa Ride 2 Read", "Sankofa TN Drum & Dance", "Kwanzaa Nashville", "National Black Brewers Association", "Black Bar Crawl Nashville", "Slim + Husky's", "Shaq Moore Foundation", "The Dream Initiative", "Breaking the Sickle Cell Cycle", "Birth Manifesta", "Heart For Hair", "Repped In Tech", "Culture Commodity", "We Fest", "How Do We Heal Podcast", "S3 Recycling Solutions", "Holladay Ventures", "Kingdom Cafe", "The C-Suite", "Mobile Melody", "Ardor Curated", "Mom 2.0", "Visionary Legends", "Rose Wear Co", "Vibe and Release", "Loc King", "Namaste Gala"];
+const logos=[["church-of-the-messiah", "Church of the Messiah"], ["creative-girls-rock", "Creative Girls Rock"], ["cryo-contour", "Cryo & Contour"], ["fairfield-missionary-baptist-church", "Fairfield Missionary Baptist Church"], ["fiftyforward", "FiftyForward"], ["nashville-public-education-foundation", "Nashville Public Education Foundation"], ["north-nashville-arts-coalition", "North Nashville Arts Coalition"], ["pinnacle-financial-partners", "Pinnacle Financial Partners"], ["republic-schools", "RePublic Schools"], ["sony-music", "Sony Music"]];
 const films=[
  ['vf76bpv4','Official Brand Video','Fifty Forward','Brand film','A brand film for a nonprofit serving older adults, made for its 70th anniversary year.'],
  ['90280d54','Black Girls Cheer × TSU','Black Girls Cheer, sponsored by Rebel Athletic','Mini documentary','A mini documentary on the Tennessee State University cheer team.'],
@@ -283,7 +298,11 @@ $('quotes').innerHTML=quotes.map(q=>`<blockquote><p>“${q[0]}”</p><cite>${q[1
 $('inc').innerHTML=inc.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
 $('cases').innerHTML=cases.map(c=>`<a class="case" href="${LIVE?'cases/':'https://claude.ai/artifact/C9MECD5LahgV8FoSjs6BTS'}#${c[0]}"><img src="img/${c[1]}.jpg" alt="" loading="lazy"><div><b>${c[2]}</b><h3>${c[3]}</h3><p>${c[4]}</p><span class="go">Read the case study →</span></div></a>`).join('');
 $('svc').innerHTML=svc.map(s=>`<div><i>●</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
-$('clientlist').innerHTML=clients.map(c=>`<span>${c}</span>`).join('');
+{const half=Math.ceil(clients.length/2),row=a=>a.map(c=>`<span>${c}</span>`).join('');
+const r1=row(clients.slice(0,half)),r2=row(clients.slice(half));
+$('nametrack1').innerHTML=r1+r1;$('nametrack2').innerHTML=r2+r2;
+const lr=logos.map(l=>`<img src="img/logos/${l[0]}.png" alt="${l[1]}" loading="lazy">`).join('');
+$('logotrack').innerHTML=lr+lr.replace(/alt="[^"]*"/g,'alt=""');}
 
 const hv0=$('herovid');hv0.src=(Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)>=1400&&!(navigator.connection&&navigator.connection.saveData))?'hero-loop-1080.mp4':'hero-loop.mp4';
 const hv=$('herovid'),rb=$('reelbox'),rv=$('reelvid'),fb=$('filmbox'),ff=$('filmframe');
