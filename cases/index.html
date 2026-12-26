@@ -103,7 +103,7 @@ footer{padding:28px clamp(16px,4vw,48px);font-size:13px;color:var(--dim)}
 
 <script>
 {
-const BOOK='https://www.lawsofacefilms.com/appointments-5';
+const BOOK=(/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname)||location.protocol==='file:')?'../book/':'https://lawsofacefilms-lang.github.io/website/book/';
 const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
 const HOME=LIVE?'../':'https://claude.ai/artifact/E7vpBknkrTrb7CEP1mzhdd';
 const VF='https://galleries.vidflow.co/videos/';

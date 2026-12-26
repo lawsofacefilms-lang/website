@@ -152,8 +152,8 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
     <a href="#work">Case studies</a>
     <a href="#services">Services</a>
     <a href="#retainer">Retainer</a>
-    <a href="https://www.lawsofacefilms.com/about">About</a>
-    <a class="btn solid" href="https://www.lawsofacefilms.com/appointments-5">Book a call</a>
+    <a href="about/" data-page="about/">About</a>
+    <a class="btn solid" href="book/" data-page="book/">Book a call</a>
   </nav>
 </header>
 
@@ -166,7 +166,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
       <p>Laws of Ace Films makes documentary-style films for foundations, nonprofits, schools and local brands. Every project ships as a full film plus social cuts, ready to use the day it lands.</p>
       <div class="cta">
         <button class="btn solid" id="reelopen" type="button">▶ Watch the reel</button>
-        <a class="btn" href="https://www.lawsofacefilms.com/appointments-5">Book a free 20-minute call</a>
+        <a class="btn" href="book/" data-page="book/">Book a free 20-minute call</a>
       </div>
     </div>
   </div>
@@ -210,7 +210,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
       <div>
         <h2>The Year of Stories</h2>
         <p class="lede">A yearly storytelling retainer built for nonprofits and foundations. One partner, one plan, a full year of films your team can use for fundraising, social and reporting.</p>
-        <a class="btn solid" href="https://www.lawsofacefilms.com/appointments-5">Plan your year</a>
+        <a class="btn solid" href="book/" data-page="book/">Plan your year</a>
         <p class="price" id="price">Pricing shared on your call, based on your calendar.</p>
       </div>
       <ul class="inc" id="inc"></ul>
@@ -230,14 +230,14 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
   <section class="band">
     <div class="wrap">
       <h2>Have a story worth telling?</h2>
-      <a class="btn" href="https://www.lawsofacefilms.com/appointments-5">Book a free 20-minute call</a>
+      <a class="btn" href="book/" data-page="book/">Book a free 20-minute call</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Laws of Ace Films · Nashville, Tennessee · <a href="https://www.lawsofacefilms.com/weddings-engagements">Wedding films</a></span>
+    <span>Laws of Ace Films · Nashville, Tennessee · <a href="weddings/" data-page="weddings/">Wedding films</a></span>
     <span class="note">Draft preview. In this preview each film opens on VidFlow in a new tab; on the live site it plays right on the page.</span>
     <button id="replay" type="button">Replay intro</button>
   </div>
@@ -281,6 +281,7 @@ const inc=[
 const $=id=>document.getElementById(id);
 const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
 const VF='https://galleries.vidflow.co/videos/';
+if(!LIVE&&location.protocol!=='file:')document.querySelectorAll('a[data-page]').forEach(a=>a.href='https://lawsofacefilms-lang.github.io/website/'+a.dataset.page);
 const QUOTES_OK=false; // set true once Emily Rutzky and Megan Davis approve their quotes
 if(LIVE&&!QUOTES_OK)$('voices').hidden=true;
 $('films').innerHTML=films.map(f=>`<a class="film" href="${VF+f[0]}" target="_blank" rel="noopener" data-v="${f[0]}"><figure data-t="${f[2]}"><img src="covers/${f[0]}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><em>${f[3]}</em><i>▶</i></figure><h3>${f[1]}</h3><b>${f[2]}</b><p>${f[4]}</p></a>`).join('');
