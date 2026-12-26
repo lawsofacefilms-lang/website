@@ -82,6 +82,17 @@ section .eyebrow{color:var(--acc)}
 .beats b{display:block;font-size:19px;margin-bottom:2px}
 .beats span{color:var(--dim);font-size:16px}
 .filmsec{padding-top:0}
+
+.pk{background:#ebe4d9}
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:36px}
+@media(max-width:900px){.pkgs{grid-template-columns:minmax(0,1fr)}}
+.pkg{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:6px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column}
+.pkg small{font-size:14px;font-weight:700;color:var(--acc)}
+.pkg h3{font:800 26px/1.15 Archivo;margin:4px 0 2px}
+.pkg .amt{font:800 clamp(34px,3.6vw,46px)/1 Archivo;font-stretch:105%;margin:14px 0 18px}
+.pkg ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pkg li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.terms{margin:24px 0 0;color:var(--dim);font-size:15px}
 </style>
 </head>
 <body>
@@ -132,6 +143,19 @@ section .eyebrow{color:var(--acc)}
       <h2>Wedding films</h2>
       <p class="lede">Trailers, recaps and a save the date. Press play on any of them.</p>
       <div class="films" id="films"></div>
+    </div>
+  </section>
+
+  <section class="pk" id="packages">
+    <div class="wrap">
+      <span class="eyebrow">2027 packages</span>
+      <h2>Wedding film packages</h2>
+      <div class="pkgs">
+        <div class="pkg"><small>Package 1</small><h3>6 hours</h3><p class="amt">$2,200</p><ul><li>6 hours with one videographer</li><li>2 to 3 minute cinematic recap</li><li>Personal digital landing page</li></ul></div>
+        <div class="pkg"><small>Package 2</small><h3>8 hours</h3><p class="amt">$3,000</p><ul><li>8 hours with one videographer and one assistant</li><li>3 to 5 minute cinematic recap</li><li>Personal digital landing page</li></ul></div>
+        <div class="pkg"><small>Package 3</small><h3>Full day</h3><p class="amt">$4,800</p><ul><li>Full day with a two-person crew</li><li>5 to 7 minute cinematic recap</li><li>Full ceremony film</li><li>Pre-wedding day shoot with interviews</li><li>Personal digital landing page</li></ul></div>
+      </div>
+      <p class="terms">A 25% deposit is due at the time of booking. The remaining balance is due one week before the ceremony date.</p>
     </div>
   </section>
 
