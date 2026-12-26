@@ -109,12 +109,13 @@ footer{padding:28px clamp(16px,4vw,48px);font-size:13px;color:var(--dim)}
   <iframe id="filmframe" title="Film player" allow="autoplay; fullscreen" allowfullscreen></iframe>
 </div>
 <main id="page"></main>
-<footer>Draft preview. In this preview each film opens on VidFlow in a new tab; on the live page it plays right here. Quotes are marked where the client still needs to approve them.</footer>
+<footer>Laws of Ace Films · Nashville, Tennessee · <a href="mailto:lawsofacefilms@gmail.com">lawsofacefilms@gmail.com</a><span id="draftnote"> · Draft preview. In this preview each film opens on VidFlow in a new tab; on the live page it plays right here. Quotes are marked where the client still needs to approve them.</span></footer>
 
 <script>
 {
 const BOOK=(/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname)||location.protocol==='file:')?'../book/':'https://lawsofacefilms-lang.github.io/website/book/';
 const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
+if(LIVE)document.getElementById('draftnote').hidden=true;
 const HOME=LIVE?'../':'https://claude.ai/artifact/E7vpBknkrTrb7CEP1mzhdd';
 const VF='https://galleries.vidflow.co/videos/';
 const QUOTES_OK=false; // set true once the client approves the quote
