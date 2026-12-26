@@ -156,7 +156,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 
 <main id="home">
   <div class="hero">
-    <video id="herovid" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" src="hero-loop.mp4" aria-hidden="true" tabindex="-1"></video>
+    <video id="herovid" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" aria-hidden="true" tabindex="-1"></video>
     <div class="copy">
       <p class="who">Video for Nashville foundations, nonprofits, schools and local brands</p>
       <h1>Films that move Nashville to give, show up and believe.</h1>
@@ -285,6 +285,7 @@ $('cases').innerHTML=cases.map(c=>`<a class="case" href="${LIVE?'cases/':'https:
 $('svc').innerHTML=svc.map(s=>`<div><i>●</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('clientlist').innerHTML=clients.map(c=>`<span>${c}</span>`).join('');
 
+const hv0=$('herovid');hv0.src=(Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)>=1400&&!(navigator.connection&&navigator.connection.saveData))?'hero-loop-1080.mp4':'hero-loop.mp4';
 const hv=$('herovid'),rb=$('reelbox'),rv=$('reelvid'),fb=$('filmbox'),ff=$('filmframe');
 const tryPlay=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
 const anyOpen=()=>rb.classList.contains('open')||fb.classList.contains('open');
