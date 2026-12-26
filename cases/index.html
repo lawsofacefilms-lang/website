@@ -109,7 +109,7 @@ footer{padding:28px clamp(16px,4vw,48px);font-size:13px;color:var(--dim)}
   <iframe id="filmframe" title="Film player" allow="autoplay; fullscreen" allowfullscreen></iframe>
 </div>
 <main id="page"></main>
-<footer>Laws of Ace Films · Nashville, Tennessee · <a href="mailto:lawsofacefilms@gmail.com">lawsofacefilms@gmail.com</a><span id="draftnote"> · Draft preview. In this preview each film opens on VidFlow in a new tab; on the live page it plays right here. Quotes are marked where the client still needs to approve them.</span></footer>
+<footer>Laws of Ace Films · Nashville, Tennessee · <a href="mailto:lawsofacefilms@gmail.com">lawsofacefilms@gmail.com</a><span id="draftnote"> · Draft preview. In this preview each film opens on VidFlow in a new tab; on the live page it plays right here.</span></footer>
 
 <script>
 {
@@ -118,7 +118,7 @@ const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
 if(LIVE)document.getElementById('draftnote').hidden=true;
 const HOME=LIVE?'../':'https://claude.ai/artifact/E7vpBknkrTrb7CEP1mzhdd';
 const VF='https://galleries.vidflow.co/videos/';
-const QUOTES_OK=false; // set true once the client approves the quote
+const QUOTES_OK=true; // set true once the client approves the quote
 const studies={
  cfmt:{
   short:'Community Foundation',
@@ -209,7 +209,7 @@ function render(){
   <section style="padding-top:0"><div class="wrap"><h2>What we made</h2><div class="parts">${s.parts.map(p=>`<div class="part"><figure><a href="${VF+p[2]}" target="_blank" rel="noopener" data-v="${p[2]}" aria-label="Watch ${p[1]}"><img src="img/${p[0]}.jpg" alt="" loading="lazy"><span class="play"><i>▶</i>Watch: ${p[1]}</span></a></figure><div><h3>${p[3]}</h3><p>${p[4]}</p><ul>${p[5].map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`).join('')}</div></div></section>
   <section class="how"><div class="wrap"><h2>How we worked</h2><div class="steps">${s.steps.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></section>
   <section class="result"><div class="wrap two"><h2>What happened next</h2><ul>${s.results.map(r=>`<li>${r}</li>`).join('')}</ul></div></section>
-  ${s.quote&&!(LIVE&&s.quote[2]&&!QUOTES_OK)?`<section class="quote"><div class="wrap"><blockquote>${s.quote[0]}</blockquote><cite>${s.quote[1]}</cite>${s.quote[2]?'<span class="flag">Needs the client\'s OK before going live.</span>':''}</div></section>`:''}
+  ${s.quote&&!(LIVE&&s.quote[2]&&!QUOTES_OK)?`<section class="quote"><div class="wrap"><blockquote>${s.quote[0]}</blockquote><cite>${s.quote[1]}</cite></div></section>`:''}
   <section class="next"><div class="wrap"><div><h2>${s.ask}</h2><div class="more">${order.filter(k=>k!==key).map(k=>`<a href="#${k}">${studies[k].short} →</a>`).join('')}</div></div><a class="btn" href="${BOOK}">Book a free 30-minute call</a></div></section>`;
   scrollTo(0,0);
 }

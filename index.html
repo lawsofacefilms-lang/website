@@ -206,7 +206,6 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
     <div class="wrap">
       <h2>What clients say</h2>
       <div class="quotes" id="quotes"></div>
-      <p class="note">Draft: each quote goes live only with the client's OK.</p>
     </div>
   </section>
 
@@ -299,7 +298,7 @@ const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
 const VF='https://galleries.vidflow.co/videos/';
 if(LIVE)document.querySelectorAll('footer .note').forEach(n=>n.hidden=true);
 if(!LIVE&&location.protocol!=='file:')document.querySelectorAll('a[data-page]').forEach(a=>a.href='https://lawsofacefilms-lang.github.io/website/'+a.dataset.page);
-const QUOTES_OK=false; // set true once Emily Rutzky and Megan Davis approve their quotes
+const QUOTES_OK=true; // Bryan turned these on 12-26; he is asking Emily Rutzky and Megan Davis personally
 if(LIVE&&!QUOTES_OK)$('voices').hidden=true;
 $('films').innerHTML=films.map(f=>`<a class="film" href="${VF+f[0]}" target="_blank" rel="noopener" data-v="${f[0]}"><figure data-t="${f[2]}"><img src="covers/${f[0]}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><em>${f[3]}</em><i>▶</i></figure><h3>${f[1]}</h3><b>${f[2]}</b><p>${f[4]}</p></a>`).join('');
 $('quotes').innerHTML=quotes.map(q=>`<blockquote><p>“${q[0]}”</p><cite>${q[1]}</cite></blockquote>`).join('');
