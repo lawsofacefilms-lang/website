@@ -291,7 +291,7 @@ $('svc').innerHTML=svc.map(s=>`<div><i>●</i><h3>${s[0]}</h3><p>${s[1]}</p></di
 {const lr=logos.map(l=>`<img src="img/logos/${l[0]}.png" alt="${l[1]}" loading="lazy">`).join('');
 $('logotrack').innerHTML=lr+lr.replace(/alt="[^"]*"/g,'alt=""');}
 
-const hv0=$('herovid');hv0.src=(Math.max(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2)>=1400&&!(navigator.connection&&navigator.connection.saveData))?'hero-loop-1080.mp4':'hero-loop.mp4';
+const hv0=$('herovid');hv0.src=(Math.max(innerWidth,innerHeight)>=1000&&!(navigator.connection&&navigator.connection.saveData))?'hero-full-1080.mp4':'hero-full-720.mp4';
 const hv=$('herovid'),rb=$('reelbox'),rv=$('reelvid'),fb=$('filmbox'),ff=$('filmframe');
 const tryPlay=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
 const anyOpen=()=>rb.classList.contains('open')||fb.classList.contains('open');
