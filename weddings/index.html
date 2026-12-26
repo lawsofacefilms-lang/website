@@ -61,6 +61,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 .box.open{display:flex}
 .box iframe{width:min(1280px,100%);aspect-ratio:16/9;max-height:86svh;background:#000;border:0;border-radius:4px}
 .box .x{position:absolute;right:18px;top:18px;background:rgba(0,0,0,.5);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;font:600 14px Archivo;cursor:pointer}
+
+/* cream theme, weddings only */
+:root{color-scheme:light;--bg:#f4efe8;--ink:#1a1512;--dim:#5b524a;--line:rgba(26,21,18,.16)}
+header{color:#f4efe8}
+.hero{color:#fff}
+.hero::after{background:linear-gradient(rgba(0,0,0,.5),transparent 28%),linear-gradient(100deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 50%,rgba(0,0,0,.05) 85%)}
+.hero .eyebrow{color:#ffd2c4}
+section .eyebrow{color:var(--acc)}
+.film figure em,.film figure i{color:#fff}
+.box .x{color:#f4efe8;border-color:rgba(244,239,232,.3)}
+.band{color:#fff}
+.approach .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:start}
+@media(max-width:860px){.approach .two{grid-template-columns:minmax(0,1fr)}}
+.approach h2{max-width:12ch}
+.approach p.big{font-size:clamp(19px,2vw,23px);line-height:1.45;margin:0 0 18px;max-width:40ch}
+.approach p{color:var(--dim);font-size:17px;max-width:52ch;margin:0}
+.beats{list-style:none;margin:0;padding:0;border-top:2px solid var(--acc)}
+.beats li{padding:18px 0;border-bottom:1px solid var(--line)}
+.beats b{display:block;font-size:19px;margin-bottom:2px}
+.beats span{color:var(--dim);font-size:16px}
+.filmsec{padding-top:0}
 </style>
 </head>
 <body>
@@ -89,7 +110,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     </div>
   </div>
 
-  <section>
+  <section class="approach">
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">How we film a wedding</span>
+        <h2>Your day, told the way it felt.</h2>
+        <p class="big">A wedding film shouldn't play like a list of what happened. We build each one as an experience.</p>
+        <p>Your vows and the words spoken over you carry the story, and every picture is chosen to answer them. We move forward and backward through the day so that what you see always matches what you hear and what you felt.</p>
+      </div>
+      <ul class="beats">
+        <li><b>Your words lead</b><span>The ceremony, the vows and the toasts are the spine of the film.</span></li>
+        <li><b>Cut to the music</b><span>The most beautiful frames of the day are saved for the moments the song lifts.</span></li>
+        <li><b>Both of you, and everyone who came</b><span>Her, him, then together, with family and friends woven in under the words that are about them.</span></li>
+        <li><b>The moments you'll want back</b><span>The dress reveal, the first touch, the walk down the aisle, the cake, the bouquet and the dance floor.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="filmsec">
     <div class="wrap">
       <h2>Wedding films</h2>
       <p class="lede">Trailers, recaps and a save the date. Press play on any of them.</p>
