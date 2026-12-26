@@ -199,7 +199,7 @@ function render(){
   <section class="how"><div class="wrap"><h2>How we worked</h2><div class="steps">${s.steps.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div></section>
   <section class="result"><div class="wrap two"><h2>What happened next</h2><ul>${s.results.map(r=>`<li>${r}</li>`).join('')}</ul></div></section>
   ${s.quote&&!(LIVE&&s.quote[2]&&!QUOTES_OK)?`<section class="quote"><div class="wrap"><blockquote>${s.quote[0]}</blockquote><cite>${s.quote[1]}</cite>${s.quote[2]?'<span class="flag">Needs the client\'s OK before going live.</span>':''}</div></section>`:''}
-  <section class="next"><div class="wrap"><div><h2>${s.ask}</h2><div class="more">${order.filter(k=>k!==key).map(k=>`<a href="#${k}">${studies[k].short} →</a>`).join('')}</div></div><a class="btn" href="${BOOK}">Book a free 20-minute call</a></div></section>`;
+  <section class="next"><div class="wrap"><div><h2>${s.ask}</h2><div class="more">${order.filter(k=>k!==key).map(k=>`<a href="#${k}">${studies[k].short} →</a>`).join('')}</div></div><a class="btn" href="${BOOK}">Book a free 30-minute call</a></div></section>`;
   scrollTo(0,0);
 }
 $('homelink').href=HOME;
