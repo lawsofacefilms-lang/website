@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laws of Ace Films opening page preview</title>
+<meta name="claude:search" content="A draft homepage for a Nashville video production studio. It opens with a short cinematic intro and a full-screen silent video loop of client footage, with a button to watch the full reel. Below are case study cards, a grid of titled client films that open in a video player, client quotes, services, a yearly retainer offer, a client list and a booking call to action. Dark, film-poster look with a warm orange accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--ink:#f4efe8;--dim:#b9b0a6;--acc:#ec5a3c;--line:rgba(244,239,232,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd2c4;outline-offset:3px}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:#000;overflow:hidden;transition:opacity .9s ease,visibility .9s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .mono{position:absolute;left:50%;top:46%;width:min(46vw,300px);translate:-50% -50%;opacity:0;filter:blur(14px);scale:1.15;transition:opacity 1.2s ease,filter 1.4s ease,scale 2.6s cubic-bezier(.2,.7,.2,1)}
+#intro.s1 .mono{opacity:1;filter:blur(0);scale:1}
+#intro .word{position:absolute;left:50%;top:63%;translate:-50% 0;font:600 15px/1 Archivo;font-stretch:125%;letter-spacing:.32em;opacity:0;transition:opacity .8s ease .5s;white-space:nowrap}
+#intro.s1 .word{opacity:.85}
+#intro.s2 .mono,#intro.s2 .word{opacity:0;transition:opacity .25s}
+#reel{position:absolute;inset:0}
+#reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#reel img.on{opacity:1;animation:push 1.1s linear both}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1.02)}}
+#reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65))}
+#cap{position:absolute;left:clamp(20px,6vw,88px);bottom:clamp(40px,10vh,110px);z-index:2;font:800 clamp(44px,11vw,150px)/.9 Archivo;font-stretch:112%;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+#cap span{color:var(--acc)}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:3;transition:height .9s cubic-bezier(.7,0,.2,1)}
+.bars::before{top:0}.bars::after{bottom:0}
+#intro.s2.bars::before,#intro.s2.bars::after{height:9vh}
+#skip{position:absolute;right:18px;bottom:18px;z-index:5;background:rgba(0,0,0,.4);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;font:600 14px Archivo;cursor:pointer}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,48px);transition:background .3s}
+header.solid{background:rgba(11,10,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header img{height:44px;width:auto}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-weight:600;font-size:15px}
+nav a{text-decoration:none;opacity:.9}
+nav a:hover{opacity:1;color:#ffd2c4}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:820px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.box{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)}
+.box.open{display:flex}
+.box video,.box iframe{width:min(1280px,100%);aspect-ratio:16/9;max-height:86svh;background:#000;border:0;border-radius:4px}
+.box .x{position:absolute;right:18px;top:18px;background:rgba(0,0,0,.5);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;font:600 14px Archivo;cursor:pointer}
+button.btn{background:none;color:inherit;font-family:inherit;cursor:pointer}
+button.btn.solid{background:var(--acc)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 80%),linear-gradient(transparent 55%,rgba(11,10,9,1))}
+.hero .copy{position:relative;z-index:2;width:min(1240px,100%);margin:0 auto;padding:0 clamp(16px,4vw,48px) clamp(56px,11vh,120px)}
+h1{font:800 clamp(40px,6.6vw,88px)/1 Archivo;font-stretch:108%;letter-spacing:-.02em;margin:0 0 20px;max-width:13ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#e9e2d9;max-width:52ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.credit{position:absolute;right:clamp(16px,4vw,48px);bottom:clamp(24px,5vh,48px);z-index:2;font-size:13px;color:var(--dim);text-align:right}
+
+/* sections */
+section{padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px)}
+.wrap{width:min(1240px,100%);margin:0 auto}
+h2{font:800 clamp(32px,4.4vw,56px)/1.05 Archivo;font-stretch:105%;letter-spacing:-.015em;margin:0 0 12px}
+.lede{color:var(--dim);max-width:60ch;margin:0 0 40px;font-size:17px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+@media(max-width:760px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;text-decoration:none;background:#222}
+.case img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.case:hover img{transform:scale(1.05)}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.88))}
+.case div{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2.4vw,30px)}
+.case b{display:block;font-size:14px;color:#ffd2c4;margin-bottom:6px}
+.case h3{font:800 clamp(22px,2.4vw,32px)/1.1 Archivo;margin:0 0 8px}
+.case p{margin:0;color:#ddd5cb;font-size:15px;max-width:46ch}
+.case .go{display:inline-block;margin-top:12px;font-weight:700;font-size:15px}
+
+.svc{background:#f4efe8;color:#0b0a09}
+.svc .lede{color:#5b524a}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid #0b0a09}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.grid4 div{padding:22px 20px 26px 0;border-bottom:1px solid rgba(0,0,0,.15)}
+.grid4 h3{font:800 22px/1.15 Archivo;margin:0 0 8px}
+.grid4 p{margin:0;color:#4a423b;font-size:15px}
+.grid4 i{font-style:normal;color:var(--acc);font-weight:800;font-size:15px;display:block;margin-bottom:10px}
+
+.clients{display:flex;flex-wrap:wrap;gap:10px 28px;font:700 clamp(18px,2vw,24px)/1.3 Archivo;font-stretch:96%;color:var(--dim)}
+.clients span{white-space:nowrap}
+.clients span:nth-child(odd){color:var(--ink)}
+@media(max-width:520px){.clients span{white-space:normal}}
+
+.band{background:var(--acc);color:#fff;text-align:left}
+.band .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.band h2{max-width:14ch;margin:0}
+.band .btn{background:#0b0a09;border-color:#0b0a09;color:#fff}
+footer{padding:36px clamp(16px,4vw,48px);color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:600 14px Archivo;cursor:pointer}
+.note{font-size:13px;color:var(--dim)}
+.who{font-weight:700;color:#ffc2b2;margin:0 0 12px!important;font-size:17px!important}
+.recent{padding-top:0}
+.films{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+@media(max-width:1000px){.films{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.films{grid-template-columns:minmax(0,1fr)}}
+.film{display:block;text-decoration:none}
+.film figure{margin:0 0 10px;aspect-ratio:16/9;border-radius:5px;overflow:hidden;position:relative;background:linear-gradient(135deg,#2a211c,#151210)}
+.film img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.film:hover img{transform:scale(1.05)}
+.film figure em{position:absolute;right:10px;top:10px;font-style:normal;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(11,10,9,.72)}
+.film figure.noimg::before{content:attr(data-t);position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font:800 20px/1.15 Archivo;color:#ffd2c4}
+.films{row-gap:clamp(22px,3vw,34px)!important}
+.film figure i{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:13px}
+.film h3{font:800 18px/1.2 Archivo;margin:0 0 2px}
+.film b{display:block;font-size:14px;color:#ffc2b2;font-weight:600}
+.film p{margin:4px 0 0;font-size:14px;color:var(--dim)}
+.voices{background:#171513}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:28px 0 14px}
+@media(max-width:760px){.quotes{grid-template-columns:minmax(0,1fr)}}
+.quotes blockquote{margin:0;padding-top:18px;border-top:2px solid var(--acc)}
+.quotes p{font:700 clamp(22px,2.4vw,30px)/1.25 Archivo;margin:0 0 14px}
+.quotes cite{font-style:normal;color:var(--dim);font-size:15px}
+.ret{background:#1c1714}
+.retgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:820px){.retgrid{grid-template-columns:minmax(0,1fr)}}
+.price{margin:16px 0 0;color:var(--dim);font-size:15px}
+.inc{list-style:none;margin:0;padding:0;border-top:2px solid var(--acc)}
+.inc li{padding:16px 0;border-bottom:1px solid var(--line)}
+.inc b{display:block;font-size:19px}
+.inc span{color:var(--dim);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="intro" class="bars" aria-hidden="true">
+  <div id="reel"></div>
+  <div id="cap"></div>
+  <img class="mono" src="img/mono.png" alt="">
+  <div class="word">LAWS OF ACE FILMS</div>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+
+<div id="reelbox" class="box" role="dialog" aria-modal="true" aria-label="Laws of Ace Films reel">
+  <button class="x" id="reelclose" type="button">Close</button>
+  <video id="reelvid" controls playsinline preload="none" poster="hero-poster.jpg" src="reel.mp4"></video>
+</div>
+<div id="filmbox" class="box" role="dialog" aria-modal="true" aria-label="Film player">
+  <button class="x" id="filmclose" type="button">Close</button>
+  <iframe id="filmframe" title="Film player" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div>
+
+<header id="top">
+  <a href="#home" aria-label="Laws of Ace Films home"><img src="img/logo.png" alt="Laws of Ace Films"></a>
+  <nav>
+    <a href="#recent">Work</a>
+    <a href="#work">Case studies</a>
+    <a href="#services">Services</a>
+    <a href="#retainer">Retainer</a>
+    <a href="https://www.lawsofacefilms.com/about">About</a>
+    <a class="btn solid" href="https://www.lawsofacefilms.com/appointments-5">Book a call</a>
+  </nav>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <video id="herovid" autoplay muted loop playsinline preload="auto" poster="hero-poster.jpg" src="hero-loop.mp4" aria-hidden="true" tabindex="-1"></video>
+    <div class="copy">
+      <p class="who">Video for Nashville foundations, nonprofits, schools and local brands</p>
+      <h1>Films that move Nashville to give, show up and believe.</h1>
+      <p>Laws of Ace Films makes documentary-style films for foundations, nonprofits, schools and local brands. Every project ships as a full film plus social cuts, ready to use the day it lands.</p>
+      <div class="cta">
+        <button class="btn solid" id="reelopen" type="button">▶ Watch the reel</button>
+        <a class="btn" href="https://www.lawsofacefilms.com/appointments-5">Book a free 20-minute call</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Case studies</h2>
+      <p class="lede">Four partners, four kinds of story. Each page walks through what they needed, what we made and how they used it.</p>
+      <div class="cases" id="cases"></div>
+    </div>
+  </section>
+
+
+  <section id="recent" class="recent">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="lede">Every film is titled with who it was for and what it was made to do. Press any one to watch.</p>
+      <div class="films" id="films"></div>
+    </div>
+  </section>
+
+  <section id="voices" class="voices">
+    <div class="wrap">
+      <h2>What clients say</h2>
+      <div class="quotes" id="quotes"></div>
+      <p class="note">Draft: each quote goes live only with the client's OK.</p>
+    </div>
+  </section>
+
+  <section class="svc" id="services">
+    <div class="wrap">
+      <h2>What we make</h2>
+      <p class="lede">Every package includes planning, filming, editing and delivery through a private gallery your team can share.</p>
+      <div class="grid4" id="svc"></div>
+    </div>
+  </section>
+
+
+  <section id="retainer" class="ret">
+    <div class="wrap retgrid">
+      <div>
+        <h2>The Year of Stories</h2>
+        <p class="lede">A yearly storytelling retainer built for nonprofits and foundations. One partner, one plan, a full year of films your team can use for fundraising, social and reporting.</p>
+        <a class="btn solid" href="https://www.lawsofacefilms.com/appointments-5">Plan your year</a>
+        <p class="price" id="price">Pricing shared on your call, based on your calendar.</p>
+      </div>
+      <ul class="inc" id="inc"></ul>
+    </div>
+  </section>
+
+  <section id="clients">
+    <div class="wrap">
+      <h2>Who we've told stories with</h2>
+      <p class="lede">Foundations, schools, nonprofits and businesses across Middle Tennessee.</p>
+      <div class="clients" id="clientlist"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Have a story worth telling?</h2>
+      <a class="btn" href="https://www.lawsofacefilms.com/appointments-5">Book a free 20-minute call</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Laws of Ace Films · Nashville, Tennessee · <a href="https://www.lawsofacefilms.com/weddings-engagements">Wedding films</a></span>
+    <span class="note">Draft preview. In this preview each film opens on VidFlow in a new tab; on the live site it plays right on the page.</span>
+    <button id="replay" type="button">Replay intro</button>
+  </div>
+</footer>
+
+<script>
+{
+const reelImgs=['tsu-pyramid','ht-group','cgr-stage','cf-panel','tsu-cheer','cgr-students','cc-poe','ht-portrait','cgr-paint','cf-allens'];
+const words=['Champions','Foundations','Stages','Generosity','Joy','Futures','Founders','Communities','Makers','Nashville'];
+const cases=[
+ ['cfmt','cf-allens','Community Foundation of Middle Tennessee','Three projects, three goals, one foundation','Gamechangers honored community leaders, Stories of Giving showed why donors give, and Unreasonable Generosity captured a landmark evening. Each was its own project with its own goal.'],
+ ['healing','ht-wall','The Healing Trust','Putting faces to a mission of health and healing','Seven staff stories that introduce the team on social through the work they do for Middle Tennessee communities.'],
+ ['cgr','cgr-wave','Creative Girls Rock','Four years of telling one organization\'s story','Event recaps, awardee films and camp stories the team uses to share its impact, on social and at events.'],
+ ['cryo','cc-poe','Cryo & Contour','Monthly content for a growing wellness practice','Meta-compliant ads, educational shorts and seasonal promos for a Nashville wellness practice, each cut horizontal and vertical.']
+];
+const svc=[['Donor & impact stories','Interview-led films that show what a gift or a program changed, with short cuts for social and events.'],['Event films & recaps','Galas, festivals and conferences, cut fast enough to share while people are still talking about it.'],['Monthly content retainers','A steady stream of ads, shorts and recaps, planned a month at a time so your feeds never go quiet.'],['Brand & ad spots','Commercials and campaign pieces built for the platform they run on, including Meta ad guidelines.']];
+const clients=['Community Foundation of Middle Tennessee','The Healing Trust','Creative Girls Rock','Cryo & Contour','Metro Nashville Public Schools','Nashville Public Education Foundation','Black Girls Cheer × Tennessee State University','RePublic Schools','Fifty Forward','Church of the Messiah'];
+const films=[
+ ['vf76bpv4','Official Brand Video','Fifty Forward','Brand film','A brand film for a nonprofit serving older adults, made for its 70th anniversary year.'],
+ ['90280d54','Black Girls Cheer × TSU','Black Girls Cheer, sponsored by Rebel Athletic','Mini documentary','A mini documentary on the Tennessee State University cheer team.'],
+ ['o4hdi439','Make It Undeniable','Metro Nashville Public Schools','Arts education','A film for the district\'s visual and performing arts program.'],
+ ['963a8164','Mission TECA','Tennessee Educators of Color Alliance','Ongoing partner','One piece from a content partnership that has run since 2023.'],
+ ['pm839sem','2026 Hall of Fame','Nashville Public Education Foundation','Event recap','The night\'s program and speakers, cut into a recap.'],
+ ['e53bex0y','African Street Festival 2026','North Nashville Arts Coalition','Festival recap','A festival recap, part of several years of coverage for the coalition.'],
+ ['rk4lpee7','Legacy Ball 2026','R.H. Boyd','Gala recap','A recap of the annual Legacy Ball.'],
+ ['ucvr2gc1','Tech Goes Home','Tech Goes Home','Impact story','The full story film for a digital access nonprofit.'],
+ ['j888whc3','Small Business Summit','Pinnacle Bank','Event recap','A full recap of the bank\'s Small Business Summit.'],
+ ['cc5cv23d','Nationwide at the NUL Conference','PMM Agency for Nationwide','Conference recap','A conference recap made for a national brand.'],
+ ['ac833c27','Our Mission','Nashville Teacher Residency','Mission film','A mission film for a teacher training nonprofit.'],
+ ['b9a10e06','Testimonials','Creative Girls Rock','Testimonials','Voices from the Creative Girls Rock community.']
+];
+const quotes=[
+ ['Collaborating with you has been a huge highlight of the year, and our whole team feels that way too.','Emily Rutzky, Community Foundation of Middle Tennessee'],
+ ['We appreciate you going above and beyond to make sure everything is perfect!','Megan Davis, The Healing Trust']
+];
+const inc=[
+ ['A planning session each quarter','We map your calendar: campaigns, events, reports and giving days.'],
+ ['Impact films through the year','Interview-led stories about the people and programs your donors fund.'],
+ ['Your biggest events covered','Recaps and same-week social cuts from the nights that matter most.'],
+ ['Monthly social content','Verticals and short cuts so your feeds never go quiet.'],
+ ['One library for everything','Every film delivered in a shared VidFlow gallery your team can use anytime.']
+];
+const $=id=>document.getElementById(id);
+const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
+const VF='https://galleries.vidflow.co/videos/';
+const QUOTES_OK=false; // set true once Emily Rutzky and Megan Davis approve their quotes
+if(LIVE&&!QUOTES_OK)$('voices').hidden=true;
+$('films').innerHTML=films.map(f=>`<a class="film" href="${VF+f[0]}" target="_blank" rel="noopener" data-v="${f[0]}"><figure data-t="${f[2]}"><img src="covers/${f[0]}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><em>${f[3]}</em><i>▶</i></figure><h3>${f[1]}</h3><b>${f[2]}</b><p>${f[4]}</p></a>`).join('');
+$('quotes').innerHTML=quotes.map(q=>`<blockquote><p>“${q[0]}”</p><cite>${q[1]}</cite></blockquote>`).join('');
+$('inc').innerHTML=inc.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
+$('cases').innerHTML=cases.map(c=>`<a class="case" href="${LIVE?'cases/':'https://claude.ai/artifact/C9MECD5LahgV8FoSjs6BTS'}#${c[0]}"><img src="img/${c[1]}.jpg" alt="" loading="lazy"><div><b>${c[2]}</b><h3>${c[3]}</h3><p>${c[4]}</p><span class="go">Read the case study →</span></div></a>`).join('');
+$('svc').innerHTML=svc.map(s=>`<div><i>●</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('clientlist').innerHTML=clients.map(c=>`<span>${c}</span>`).join('');
+$('reel').innerHTML=reelImgs.map(n=>`<img src="img/${n}.jpg" alt="">`).join('');
+
+const hv=$('herovid'),rb=$('reelbox'),rv=$('reelvid'),fb=$('filmbox'),ff=$('filmframe');
+const tryPlay=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+const anyOpen=()=>rb.classList.contains('open')||fb.classList.contains('open');
+function startHero(){try{hv.currentTime=0}catch(e){}tryPlay(hv)}
+addEventListener('pointerdown',()=>{if(hv.paused&&!anyOpen())tryPlay(hv)},{passive:true});
+let lastFocus=null;
+function openReel(){lastFocus=document.activeElement;rb.classList.add('open');hv.pause();document.body.style.overflow='hidden';try{rv.currentTime=0}catch(e){}tryPlay(rv);$('reelclose').focus()}
+function closeReel(){rv.pause();rb.classList.remove('open');document.body.style.overflow='';tryPlay(hv);if(lastFocus)lastFocus.focus()}
+function openFilm(id){lastFocus=document.activeElement;ff.src=VF+id;fb.classList.add('open');hv.pause();document.body.style.overflow='hidden';$('filmclose').focus()}
+function closeFilm(){ff.removeAttribute('src');fb.classList.remove('open');document.body.style.overflow='';tryPlay(hv);if(lastFocus)lastFocus.focus()}
+$('reelopen').addEventListener('click',openReel);
+$('reelclose').addEventListener('click',closeReel);
+$('filmclose').addEventListener('click',closeFilm);
+rb.addEventListener('click',e=>{if(e.target===rb)closeReel()});
+fb.addEventListener('click',e=>{if(e.target===fb)closeFilm()});
+if(LIVE)$('films').addEventListener('click',e=>{const a=e.target.closest('a[data-v]');if(a){e.preventDefault();openFilm(a.dataset.v)}});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause()}
+
+const head=$('top');
+const onScroll=()=>head.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const intro=$('intro'),reel=[...$('reel').children],cap=$('cap');
+let timers=[];
+const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+function finish(){timers.forEach(clearTimeout);timers=[];intro.classList.add('done');document.body.style.overflow='';startHero()}
+function play(){
+  timers.forEach(clearTimeout);timers=[];
+  scrollTo(0,0);document.body.style.overflow='hidden';
+  intro.className='bars';reel.forEach(r=>r.classList.remove('on'));cap.innerHTML='';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){finish();return}
+  at(150,()=>intro.classList.add('s1'));
+  at(2700,()=>intro.classList.add('s2'));
+  const start=3000,step=520;
+  reel.forEach((r,i)=>at(start+i*step,()=>{reel.forEach(x=>x.classList.remove('on'));void r.offsetWidth;r.classList.add('on');cap.innerHTML=words[i]+'<span>.</span>'}));
+  at(start+reel.length*step+300,finish);
+}
+$('skip').addEventListener('click',finish);
+$('replay').addEventListener('click',play);
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(rb.classList.contains('open'))closeReel();else if(fb.classList.contains('open'))closeFilm();else if(!intro.classList.contains('done'))finish()});
+let seen=false;try{seen=sessionStorage.getItem('loaIntro')==='1';sessionStorage.setItem('loaIntro','1')}catch(e){}
+if(seen){finish()}else{play()}
+}
+</script>
+</body>
+</html>
