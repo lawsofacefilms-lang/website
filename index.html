@@ -148,6 +148,73 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 .wedline span{color:var(--ink);font-weight:700;margin-right:6px}
 .wedline a{color:var(--acc);font-weight:600;text-decoration:none;display:inline-block;padding:10px 0}
 .wedline a:hover{text-decoration:underline}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);align-items:end}
+.ladder li{background:#fff;border:1px solid rgba(0,0,0,.14);border-top:4px solid #ec5a3c;border-radius:6px;padding:22px 20px 24px;display:flex;flex-direction:column}
+.ladder li:nth-child(2){padding-top:44px}.ladder li:nth-child(3){padding-top:66px}.ladder li:nth-child(4){padding-top:88px;background:#0b0a09;color:#f4efe8;border-color:#0b0a09;border-top-color:#ec5a3c}
+.ladder .n{font-size:14px;font-weight:700;color:#c2401f}
+.ladder li:nth-child(4) .n{color:#ff9d85}
+.ladder h3{font:800 24px/1.15 Archivo;margin:4px 0 10px}
+.ladder p{margin:0 0 12px;font-size:16px}
+.ladder .for{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(0,0,0,.14);font-size:15px;color:#5b524a}
+.ladder li:nth-child(4) .for{border-top-color:rgba(255,255,255,.22);color:#cfc6bb}
+@media(max-width:980px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.ladder li:nth-child(n){padding-top:22px}}
+@media(max-width:560px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.proc .lede{margin-bottom:28px}
+.procsteps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:900px}
+.procsteps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.procsteps .n{font:800 34px/1 Archivo;color:var(--acc);font-variant-numeric:tabular-nums}
+.procsteps h3{font:800 22px/1.2 Archivo;margin:0 0 6px}
+.procsteps p{margin:0;color:var(--dim);max-width:60ch}
+@media(max-width:520px){.procsteps li{grid-template-columns:40px minmax(0,1fr)}.procsteps .n{font-size:26px}}
+/* room to breathe: case studies and selected work */
+.cases{gap:clamp(36px,5vw,64px) clamp(24px,3.4vw,48px)!important}
+.case{aspect-ratio:auto;background:none;overflow:visible;border-radius:0}
+.case::after{content:none}
+.case figure{margin:0 0 18px;aspect-ratio:3/2;border-radius:6px;overflow:hidden;background:#222}
+.case div{position:static;padding:0}
+.case b{color:#ffc2b2;margin-bottom:8px}
+.case h3{font-size:clamp(22px,2.2vw,30px);margin:0 0 12px;max-width:22ch}
+.case .go{margin-top:0;color:var(--dim)}
+.case:hover .go{color:var(--ink)}
+.films{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(40px,5vw,64px) clamp(24px,3vw,40px)!important}
+.film figure{margin:0 0 16px;border-radius:6px}
+.film .tag{display:block;font-size:13px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.film h3{font-size:21px;margin:0 0 4px}
+.film b{font-size:15px}
+.film figure i{left:14px;bottom:14px;width:40px;height:40px}
+.film.feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.film.feature figure{margin:0}
+.film.feature h3{font:800 clamp(30px,3.4vw,46px)/1.05 Archivo;font-stretch:108%;margin:0 0 10px}
+.film.feature b{font-size:17px}
+.film.feature p{font-size:17px;margin-top:14px;max-width:30ch}
+.film.feature figure i{width:56px;height:56px;font-size:18px;left:20px;bottom:20px}
+@media(max-width:900px){.films{grid-template-columns:repeat(2,minmax(0,1fr))!important}.film.feature{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){.films{grid-template-columns:minmax(0,1fr)!important}.cases{grid-template-columns:minmax(0,1fr)!important}}
+.news{border-top:1px solid var(--line);padding:clamp(32px,5vw,56px) clamp(16px,4vw,48px)}
+.news .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+.news h2{font:800 clamp(24px,2.6vw,34px)/1.15 Archivo;margin:0 0 6px}
+.news p{margin:0;color:var(--dim);max-width:46ch}
+.news form{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 360px;max-width:520px}
+.news label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.news input{flex:1 1 220px;min-width:0;min-height:50px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,239,232,.35);background:rgba(255,255,255,.06);color:var(--ink);font:400 16px Archivo}
+.news input::placeholder{color:#a79f95}
+.news input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.news button{min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:700 16px Archivo;cursor:pointer}
+.news .msg{flex-basis:100%;font-size:14px;color:var(--dim);margin:0}
+.news .ml-embedded{flex:1 1 360px;max-width:520px}
+#news#news#news .ml-form-embedContainer,#news#news#news .ml-form-align-center,#news#news#news .ml-form-embedWrapper,#news#news#news .ml-form-embedBody,#news#news#news .ml-form-successBody{background:transparent!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;display:block}
+#news#news#news .ml-form-embedContent{display:none!important}
+#news#news#news form.ml-block-form{display:flex!important;flex-wrap:wrap;gap:10px;align-items:center;margin:0!important;max-width:none}
+#news#news#news .ml-form-formContent{flex:1 1 220px;margin:0!important;width:auto!important}
+#news#news#news .ml-form-fieldRow,#news#news#news .ml-field-group{margin:0!important;width:100%!important}
+#news#news#news .ml-embedded input.form-control{min-height:50px!important;padding:0 16px!important;border-radius:999px!important;border:1px solid rgba(244,239,232,.35)!important;background:rgba(255,255,255,.06)!important;color:#f4efe8!important;font:400 16px Archivo,sans-serif!important;width:100%!important;box-sizing:border-box!important}
+#news#news#news .ml-embedded input.form-control::placeholder{color:#a79f95!important}
+#news#news#news .ml-form-embedSubmit{margin:0!important;width:auto!important;float:none!important}
+#news#news#news .ml-form-embedSubmit button{min-height:50px!important;padding:0 22px!important;border-radius:999px!important;border:0!important;background:#ec5a3c!important;color:#fff!important;font:700 16px Archivo,sans-serif!important;width:auto!important;cursor:pointer}
+#news#news#news .ml-form-recaptcha{order:3;flex-basis:100%;margin:4px 0 0!important;float:none!important;width:auto!important}
+#news#news#news .ml-form-successContent{text-align:left!important;padding:0!important}
+#news#news#news .ml-form-successContent h4{font:800 22px/1.2 Archivo,sans-serif!important;color:#f4efe8!important;margin:0 0 6px!important}
+#news#news#news .ml-form-successContent p{font:400 16px/1.5 Archivo,sans-serif!important;color:#c9c1b6!important;text-align:left!important}
 </style>
 </head>
 <body>
@@ -174,7 +241,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
     <a href="#services">Services</a>
     <a href="#retainer">Retainer</a>
     <a href="about/" data-page="about/">About</a>
-    <a class="btn solid" href="book/" data-page="book/">Book a call</a>
+    <a class="btn solid" href="book/" data-page="book/">Start a project</a>
   </nav>
 </header>
 
@@ -195,7 +262,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
   <section id="work">
     <div class="wrap">
       <h2>Case studies</h2>
-      <p class="lede">Four partners, four kinds of story. Each page walks through what they needed, what we made and how they used it.</p>
+      <p class="lede">Four partners, four kinds of story.</p>
       <div class="cases" id="cases"></div>
     </div>
   </section>
@@ -204,7 +271,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
   <section id="recent" class="recent">
     <div class="wrap">
       <h2>Selected work</h2>
-      <p class="lede">Every film is titled with who it was for and what it was made to do. Press any one to watch.</p>
+      <p class="lede">Press any film to watch.</p>
       <div class="films" id="films"></div>
     </div>
   </section>
@@ -218,9 +285,17 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 
   <section class="svc" id="services">
     <div class="wrap">
-      <h2>What we make</h2>
-      <p class="lede">Every package includes planning, filming, editing and delivery through a private gallery your team can share.</p>
-      <div class="grid4" id="svc"></div>
+      <h2>Four ways to work together</h2>
+      <p class="lede">Start with one film and grow from there. Every step includes planning, filming, editing and delivery through a private gallery your team can share.</p>
+      <ol class="ladder" id="ladder"></ol>
+    </div>
+  </section>
+
+  <section class="proc" id="process">
+    <div class="wrap">
+      <h2>How a story film comes together</h2>
+      <p class="lede">You bring the story. We handle the rest, and you see every step before it happens.</p>
+      <ol class="procsteps" id="proc"></ol>
     </div>
   </section>
 
@@ -255,6 +330,21 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
   </section>
 </main>
 
+<section class="news" id="news">
+  <div class="wrap">
+    <div>
+      <h2>New films, four times a year</h2>
+      <p>One short email each quarter with our newest films and what they did for the people in them. No spam.</p>
+    </div>
+    <form id="newsform" novalidate>
+      <label for="newsmail">Email address</label>
+      <input id="newsmail" type="email" name="email" placeholder="you@yourorganization.org" autocomplete="email" required>
+      <button type="submit">Sign me up</button>
+      <p class="msg" id="newsmsg" role="status">Preview only. On the real site this box is your MailerLite form.</p>
+    </form>
+  </div>
+</section>
+
 <p class="wedline"><span>Planning a wedding?</span> <a href="weddings/" data-page="weddings/">See our wedding films and 2027 packages &rarr;</a></p>
 
 <footer>
@@ -268,26 +358,34 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 <script>
 {
 const cases=[
- ['cfmt','cf-group','Community Foundation of Middle Tennessee','Three projects, three goals, one foundation','Gamechangers honored community leaders, Stories of Giving showed why donors give, and Unreasonable Generosity captured a landmark evening. Each was its own project with its own goal.'],
+ ['cfmt','cf-group-card','Community Foundation of Middle Tennessee','Three projects, three goals, one foundation','Gamechangers honored community leaders, Stories of Giving showed why donors give, and Unreasonable Generosity captured a landmark evening. Each was its own project with its own goal.'],
  ['healing','ht-wall','The Healing Trust','Putting faces to a mission of health and healing','Seven staff stories that introduce the team on social through the work they do for Middle Tennessee communities.'],
  ['cgr','cgr-ball','Creative Girls Rock','Telling one organization\'s story since 2022','Event recaps, awardee films and camp stories the team uses to share its impact, on social and at events.'],
- ['cryo','cc-poe','Cryo & Contour','Monthly content for a growing wellness practice','Meta-compliant ads, educational shorts and seasonal promos for a Nashville wellness practice, each cut horizontal and vertical.']
+ ['cryo','cc-poe-card','Cryo & Contour','Monthly content for a growing wellness practice','Meta-compliant ads, educational shorts and seasonal promos for a Nashville wellness practice, each cut horizontal and vertical.']
+];
+const ladder=[
+ ['Event recap','One event, filmed and cut fast enough to share while people are still talking about it. Comes with short cuts for social.','Galas, festivals, conferences and community days'],
+ ['Story film','One interview-led film about a person, a program or a gift, with a vertical cut for social.','Donor stories, impact stories and brand films'],
+ ['Story series','Several films planned and filmed together, so every story looks and feels like part of one campaign.','Honoree films, staff profiles and giving campaigns'],
+ ['Monthly retainer','One partner and one plan for the year. Films, recaps and social content delivered every month.','Teams that need fresh content all year']
+];
+const proc=[
+ ['We start with the ending','Before any filming, we agree on the one thing viewers should feel or know when the film ends, and where the film will be shown.'],
+ ['We plan it together','You get the interview questions, a shot list and a schedule ahead of time. Nobody walks in unprepared.'],
+ ['We film','Interviews in a comfortable setup, clean sound, and footage of the work and the people behind it.'],
+ ['You review before the final cut','You see the story on paper first, then a first cut, and your notes shape the final film.'],
+ ['We deliver','A full film plus short cuts for social, in a private gallery your whole team can share.']
 ];
 const svc=[['Donor & impact stories','Interview-led films that show what a gift or a program changed, with short cuts for social and events.'],['Event films & recaps','Galas, festivals and conferences, cut fast enough to share while people are still talking about it.'],['Monthly content retainers','A steady stream of ads, shorts and recaps, planned a month at a time so your feeds never go quiet.'],['Brand & ad spots','Commercials and campaign pieces built for the platform they run on, including Meta ad guidelines.']];
 const logos=[["church-of-the-messiah", "Church of the Messiah"], ["creative-girls-rock", "Creative Girls Rock"], ["cryo-contour", "Cryo & Contour"], ["fairfield-missionary-baptist-church", "Fairfield Missionary Baptist Church"], ["fiftyforward", "FiftyForward"], ["nashville-public-education-foundation", "Nashville Public Education Foundation"], ["north-nashville-arts-coalition", "North Nashville Arts Coalition"], ["pinnacle-financial-partners", "Pinnacle Financial Partners"], ["republic-schools", "RePublic Schools"], ["sony-music", "Sony Music"], ["mount-zion-baptist-church", "Mount Zion Baptist Church"], ["teca", "Tennessee Educators of Color Alliance"]];
 const films=[
- ['vf76bpv4','Official Brand Video','Fifty Forward','Brand film','A brand film for a nonprofit serving older adults, made for its 70th anniversary year.'],
- ['90280d54','Black Girls Cheer × TSU','Black Girls Cheer, sponsored by Rebel Athletic','Mini documentary','A mini documentary on the Tennessee State University cheer team.'],
- ['o4hdi439','Make It Undeniable','Metro Nashville Public Schools','Arts education','A film for the district\'s visual and performing arts program.'],
- ['i0kzwixe','Day on the Hill','Tennessee Educators of Color Alliance','Advocacy','Educators from across Tennessee at the State Capitol for the Alliance\'s Day on the Hill.'],
- ['pm839sem','2026 Hall of Fame','Nashville Public Education Foundation','Event recap','The night\'s program and speakers, cut into a recap.'],
- ['e53bex0y','African Street Festival 2026','North Nashville Arts Coalition','Festival recap','A festival recap, part of several years of coverage for the coalition.'],
- ['rk4lpee7','Legacy Ball 2026','R.H. Boyd','Gala recap','A recap of the annual Legacy Ball.'],
- ['ucvr2gc1','Tech Goes Home','Tech Goes Home','Impact story','The full story film for a digital access nonprofit.'],
- ['j888whc3','Small Business Summit','Pinnacle Bank','Event recap','A full recap of the bank\'s Small Business Summit.'],
- ['cc5cv23d','Nationwide at the NUL Conference','PMM Agency for Nationwide','Conference recap','A conference recap made for a national brand.'],
- ['ac833c27','Our Mission','Nashville Teacher Residency','Mission film','A mission film for a teacher training nonprofit.'],
- ['bp98z289','A Year of Impact','Creative Girls Rock','Impact film','Voices from the Creative Girls Rock community on what 2026 meant.']
+ ['cqxt6m6f','Gamechangers','Community Foundation of Middle Tennessee','Honoree montage','Eight community leaders, honored in their own words.'],
+ ['o4hdi439','Make It Undeniable','Metro Nashville Public Schools','Arts education'],
+ ['90280d54','Black Girls Cheer × TSU','Black Girls Cheer, sponsored by Rebel Athletic','Mini documentary'],
+ ['pm839sem','2026 Hall of Fame','Nashville Public Education Foundation','Event recap'],
+ ['bp98z289','A Year of Impact','Creative Girls Rock','Impact film'],
+ ['i0kzwixe','Day on the Hill','Tennessee Educators of Color Alliance','Advocacy'],
+ ['igtab28u','Elementary Music Festival 2026','Metro Nashville Public Schools','Event film']
 ];
 const quotes=[
  ['Collaborating with you has been a huge highlight of the year, and our whole team feels that way too.','Emily Rutzky, Community Foundation of Middle Tennessee'],
@@ -303,15 +401,19 @@ const inc=[
 const $=id=>document.getElementById(id);
 const LIVE=/(^|\.)lawsofacefilms\.com$|\.github\.io$/.test(location.hostname);
 const VF='https://galleries.vidflow.co/videos/';
+if(LIVE){const f=$('newsform'),m=document.createElement('div');m.className='ml-embedded';m.dataset.form='t6oUPq';f.replaceWith(m);
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2892060');
+}else{$('newsform').addEventListener('submit',e=>{e.preventDefault();$('newsmsg').textContent='Preview only. On the real site this goes to your MailerLite list.'});}
 if(LIVE)document.querySelectorAll('footer .note').forEach(n=>n.hidden=true);
 if(!LIVE&&location.protocol!=='file:')document.querySelectorAll('a[data-page]').forEach(a=>a.href='https://lawsofacefilms-lang.github.io/website/'+a.dataset.page);
 const QUOTES_OK=true; // Bryan turned these on 12-26; he is asking Emily Rutzky and Megan Davis personally
 if(LIVE&&!QUOTES_OK)$('voices').hidden=true;
-$('films').innerHTML=films.map(f=>`<a class="film" href="${VF+f[0]}" target="_blank" rel="noopener" data-v="${f[0]}"><figure data-t="${f[2]}"><img src="covers/${f[0]}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><em>${f[3]}</em><i>▶</i></figure><h3>${f[1]}</h3><b>${f[2]}</b><p>${f[4]}</p></a>`).join('');
+$('films').innerHTML=films.map((f,n)=>`<a class="film${n?'':' feature'}" href="${VF+f[0]}" target="_blank" rel="noopener" data-v="${f[0]}" aria-label="Watch ${f[1]}, ${f[2]}"><figure data-t="${f[2]}"><img src="covers/${f[0]}.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><i>▶</i></figure><div><span class="tag">${f[3]}</span><h3>${f[1]}</h3><b>${f[2]}</b>${f[4]?`<p>${f[4]}</p>`:''}</div></a>`).join('');
 $('quotes').innerHTML=quotes.map(q=>`<blockquote><p>“${q[0]}”</p><cite>${q[1]}</cite></blockquote>`).join('');
 $('inc').innerHTML=inc.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('');
-$('cases').innerHTML=cases.map(c=>`<a class="case" href="${LIVE?'cases/':'https://claude.ai/artifact/C9MECD5LahgV8FoSjs6BTS'}#${c[0]}"><img src="img/${c[1]}.jpg" alt="" loading="lazy"><div><b>${c[2]}</b><h3>${c[3]}</h3><p>${c[4]}</p><span class="go">Read the case study →</span></div></a>`).join('');
-$('svc').innerHTML=svc.map(s=>`<div><i>●</i><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+$('cases').innerHTML=cases.map(c=>`<a class="case" href="${LIVE?'cases/':'https://claude.ai/artifact/C9MECD5LahgV8FoSjs6BTS'}#${c[0]}"><figure><img src="img/${c[1]}.jpg" alt="" loading="lazy"></figure><div><b>${c[2]}</b><h3>${c[3]}</h3><span class="go">Read the case study →</span></div></a>`).join('');
+$('ladder').innerHTML=ladder.map((s,i)=>`<li><span class="n">Step ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><p class="for"><b>Good for:</b> ${s[2]}</p></li>`).join('');
+$('proc').innerHTML=proc.map((s,i)=>`<li><span class="n">${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('');
 {const lr=logos.map(l=>`<img src="img/logos/${l[0]}.png" alt="${l[1]}" loading="lazy">`).join('');
 $('logotrack').innerHTML=lr+lr.replace(/alt="[^"]*"/g,'alt=""');}
 

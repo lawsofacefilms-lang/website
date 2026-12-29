@@ -104,12 +104,21 @@ cite{display:block;margin-top:22px;font-style:normal;color:#d9d1c7;font-size:16p
 .more a{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:10px 16px;font-size:15px}
 footer{padding:28px clamp(16px,4vw,48px);font-size:13px;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.start{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.start:hover{filter:brightness(1.08)}
+header img{flex:none}
+@media(max-width:900px){header{flex-wrap:wrap}header nav{order:3;flex-basis:100%;justify-content:flex-start}}
+.outcome{background:var(--acc);color:#fff;padding:clamp(22px,3vw,34px) clamp(16px,4vw,48px)}
+.outcome div{width:min(1240px,100%);margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.outcome small{font-size:14px;font-weight:700;letter-spacing:.02em;opacity:.9}
+.outcome p{margin:0;font:800 clamp(22px,2.8vw,36px)/1.15 Archivo;font-stretch:105%;text-wrap:balance}
 </style>
 </head>
 <body>
 <header>
   <a id="homelink" href="#cfmt" aria-label="Laws of Ace Films home"><img src="img/logo.png" alt="Laws of Ace Films"></a>
   <nav id="nav" aria-label="Case studies"></nav>
+  <a class="start" id="startbtn" href="../book/">Start a project</a>
 </header>
 <div id="filmbox" class="box" role="dialog" aria-modal="true" aria-label="Film player">
   <button class="x" id="filmclose" type="button">Close</button>
@@ -132,6 +141,7 @@ const studies={
   client:'Community Foundation of Middle Tennessee',
   title:'Three projects, three goals, one foundation',
   hero:'cf-group',
+  outcome:'One project in July grew to three by December.',
   facts:[['Client','Community Foundation of Middle Tennessee'],['Timeline','July to December 2026'],['Made','Full films plus a vertical cut of each'],['Three projects','Gamechangers · Stories of Giving · Unreasonable Generosity']],
   lead:'In 2026 the Community Foundation hired us for three separate projects, each with its own goal: honor the community leaders it celebrates, show why families give through its funds, and capture a night built around the idea of generosity.',
   need:['Most of what a foundation does happens quietly, between donors, advisors and the nonprofits they fund. The team needed stories that would make that work visible and personal. Each of the three projects had a different audience and a different job to do, and none of them could feel like a different company made it.','They also needed every story in two shapes: a full film for events, the website and donor meetings, and a short vertical cut their communications team could post the same week.'],
@@ -151,6 +161,7 @@ const studies={
   client:'The Healing Trust',
   title:'Putting faces to a mission of health and healing',
   hero:'ht-group',
+  outcome:'Seven staff stories, headshots and a footage library from a single day of filming.',
   facts:[['Client','The Healing Trust'],['Timeline','Media day June 2026, films delivered that fall'],['Made','Seven staff films, short cuts and verticals, headshots, a footage library'],['Used for','Introducing the team on social']],
   lead:'The Healing Trust funds health and healing work across Middle Tennessee. The team wanted to introduce the people behind that work on social media, in a way that stayed true to its mission.',
   need:['This is a team that leads with the communities and partners it serves. The films were built the same way: each person talks about the part of the mission they carry, so viewers meet the staff through the work.','Everything was planned around a single day of filming, in formats the communications team could share for months.'],
@@ -169,6 +180,7 @@ const studies={
   client:'Creative Girls Rock',
   title:'Telling one organization\'s story since 2022',
   hero:'cgr-ball',
+  outcome:'Filming together every year since 2022.',
   facts:[['Client','Creative Girls Rock'],['Partnership','2022 to today'],['Made','Event films, awardee films, promos and recaps'],['Used for','Sharing impact, social media, events']],
   lead:'A partnership with founder Charmin Bates and Creative Girls Rock since 2022. Creative Girls Rock empowers girls and young women in Nashville through the arts, mentorship and events. Their films have to work as hard as their team does.',
   need:['Their films do three jobs at once: share the impact of their programs with supporters, keep their community engaged on social, and celebrate the girls and women at the center of the work.','That means being there for the big nights and the everyday programs, year after year, and turning footage around fast enough to post while it still matters.'],
@@ -188,6 +200,7 @@ const studies={
   client:'Cryo & Contour',
   title:'Monthly content for a growing wellness practice',
   hero:'cc-poe',
+  outcome:'A full year of monthly content, with the partnership planned through 2027.',
   facts:[['Client','Cryo & Contour'],['Partnership','Monthly retainer, December to December'],['Made','Meta ads, educational shorts, seasonal promos'],['Every piece','Horizontal and vertical']],
   lead:'Cryo & Contour is a Nashville wellness practice that wanted a steady, confident presence online.',
   need:['Wellness advertising on Meta comes with detailed guidelines. Every ad is written and cut to follow them from the start, while still speaking plainly to the people it is for.','The plan calls for fresh content every month, so there is always something new to post and promote.'],
@@ -211,6 +224,7 @@ function render(){
   document.title=s.client+' case study · Laws of Ace Films';
   $('page').innerHTML=`
   <div class="hero"><img src="img/${s.hero}.jpg" alt=""><div class="in"><b>${s.client}</b><h1>${s.title}</h1></div></div>
+  <div class="outcome"><div><small>The result</small><p>${s.outcome}</p></div></div>
   <div class="facts"><dl>${s.facts.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl></div>
   <section><div class="wrap two"><h2>What they needed</h2><div class="prose"><p class="big">${s.lead}</p>${s.need.map(p=>`<p>${p}</p>`).join('')}</div></div></section>
   <section style="padding-top:0"><div class="wrap"><h2>What we made</h2><div class="parts">${s.parts.map(p=>`<div class="part"><figure><a href="${VF+p[2]}" target="_blank" rel="noopener" data-v="${p[2]}" aria-label="Watch ${p[1]}"><img src="img/${p[0]}.jpg" alt="" loading="lazy"><span class="play"><i>▶</i>Watch: ${p[1]}</span></a></figure><div><h3>${p[3]}</h3><p>${p[4]}</p><ul>${p[5].map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`).join('')}</div></div></section>
@@ -220,7 +234,7 @@ function render(){
   <section class="next"><div class="wrap"><div><h2>${s.ask}</h2><div class="more">${order.filter(k=>k!==key).map(k=>`<a href="#${k}">${studies[k].short} →</a>`).join('')}</div></div><a class="btn" href="${BOOK}">Book a free 30-minute call</a></div></section>`;
   scrollTo(0,0);
 }
-$('homelink').href=HOME;
+$('homelink').href=HOME;$('startbtn').href=BOOK;
 const fb=$('filmbox'),ff=$('filmframe');let lastFocus=null;
 function closeFilm(){ff.removeAttribute('src');fb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
 $('filmclose').addEventListener('click',closeFilm);
