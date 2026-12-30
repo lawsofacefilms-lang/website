@@ -52,7 +52,13 @@ nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px);font-weight:600;fon
 nav a{text-decoration:none;opacity:.9}
 nav a:hover{opacity:1;color:#ffd2c4}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
-@media(max-width:820px){nav a:not(.btn){display:none}}
+.links{display:contents}
+.menubtn{display:none;min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(244,239,232,.55);background:rgba(11,10,9,.35);color:#f4efe8;font:600 15px Archivo,sans-serif;cursor:pointer}
+@media(max-width:860px){nav{gap:14px;font-size:14px}nav .btn{padding:0 14px;font-size:14px}}
+@media(max-width:640px){.menubtn{display:inline-flex;align-items:center}nav{gap:8px}
+.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(11,10,9,.97);border-bottom:1px solid rgba(244,239,232,.16);padding:6px clamp(16px,4vw,48px) 14px;color:#f4efe8}
+header.open .links{display:flex}header.open{background:rgba(11,10,9,.97)}
+.links a{padding:14px 0;font-size:17px;border-top:1px solid rgba(244,239,232,.12);opacity:1}.links a:first-child{border-top:0}}
 
 /* hero */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
@@ -238,11 +244,14 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 <header id="top">
   <a href="#home" aria-label="Laws of Ace Films home"><img src="img/logo.png" alt="Laws of Ace Films"></a>
   <nav>
-    <a href="#recent">Work</a>
-    <a href="#work">Case studies</a>
-    <a href="#services">Services</a>
-    <a href="#retainer">Retainer</a>
-    <a href="about/" data-page="about/">About</a>
+    <span class="links" id="navlinks" onclick="this.closest('header').classList.remove('open');document.getElementById('menubtn').setAttribute('aria-expanded','false')">
+      <a href="#recent">Work</a>
+      <a href="#work">Case studies</a>
+      <a href="#services">Services</a>
+      <a href="#retainer">Retainer</a>
+      <a href="about/" data-page="about/">About</a>
+    </span>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="navlinks" onclick="this.setAttribute('aria-expanded',this.closest('header').classList.toggle('open'))">Menu</button>
     <a class="btn solid" href="book/" data-page="book/">Start a project</a>
   </nav>
 </header>
@@ -351,7 +360,7 @@ footer button{background:none;border:1px solid var(--line);color:var(--ink);bord
 
 <footer>
   <div class="wrap">
-    <span>Laws of Ace Films · Nashville, Tennessee · <a href="mailto:lawsofacefilms@gmail.com">lawsofacefilms@gmail.com</a> · <a href="weddings/" data-page="weddings/">Wedding films</a></span>
+    <span>Laws of Ace Films · Nashville, Tennessee · <a href="mailto:lawsofacefilms@gmail.com">lawsofacefilms@gmail.com</a> · <a href="about/" data-page="about/">About</a> · <a href="weddings/" data-page="weddings/">Wedding films</a></span>
     <span class="note">Draft preview. In this preview each film opens on VidFlow in a new tab; on the live site it plays right on the page.</span>
     <button id="replay" type="button">Replay intro</button>
   </div>
